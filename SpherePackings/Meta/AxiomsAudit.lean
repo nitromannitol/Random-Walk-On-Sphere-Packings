@@ -1,9 +1,11 @@
 import SpherePackings.MainTheorems
+import SpherePackings.Support.Voronoi.RadiusTwoCounterexample
 
 /-!
-# Axiom audit of the main results
+# Axiom audit of the main results and radius-two bounds
 
-Prints the axioms of the main theorems; `tools/check_axioms.py` checks every registered statement.
+Prints the axioms of the main theorems and radius-two results; `tools/check_axioms.py` checks
+every registered statement.
 -/
 
 #print axioms SpherePackings.theorem_A
@@ -13,3 +15,5 @@ Prints the axioms of the main theorems; `tools/check_axioms.py` checks every reg
 #print axioms SpherePackings.prop_1_1_theorems_A_B
 #print axioms SpherePackings.theorem_6_1
 #print axioms SpherePackings.theorem_4_1
+#print axioms SpherePackings.Voronoi.geometric_constraint_outer_two
+#print axioms SpherePackings.Voronoi.geometric_constraint_outer_two_counterexample

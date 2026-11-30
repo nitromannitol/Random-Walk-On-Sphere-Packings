@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require one exact standard-axiom report for each main theorem printed by the axiom audit.
+"""Require one exact standard-axiom report for each declaration in the axiom audit.
 
 Usage: check_axioms.py LOG, where LOG is the output of
 `lake env lean SpherePackings/Meta/AxiomsAudit.lean`.  `tools/check_axioms.py` (run by
@@ -17,6 +17,8 @@ expected = {
     'SpherePackings.prop_1_1_theorems_A_B',
     'SpherePackings.theorem_6_1',
     'SpherePackings.theorem_4_1',
+    'SpherePackings.Voronoi.geometric_constraint_outer_two',
+    'SpherePackings.Voronoi.geometric_constraint_outer_two_counterexample',
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 log = pathlib.Path(sys.argv[1]).read_text()
@@ -33,4 +35,4 @@ for theorem, axioms in reports:
     seen.add(theorem)
 if seen != expected:
     raise SystemExit('Missing axiom reports: ' + ', '.join(sorted(expected - seen)))
-print('The %d main theorems use exactly propext, Classical.choice and Quot.sound.' % len(expected))
+print('The %d audited results use exactly propext, Classical.choice and Quot.sound.' % len(expected))
