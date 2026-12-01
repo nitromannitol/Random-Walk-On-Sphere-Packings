@@ -9,8 +9,9 @@ A Lean 4 formalization of the paper
 > [*Random walk on sphere packings and Delaunay triangulations in arbitrary dimension*](https://arxiv.org/abs/2405.11673),
 > arXiv:2405.11673 (version 2).
 
-The paper studies random walks on tilings of `ℝᵈ` by convex cells, including tilings from sphere packings and Delaunay triangulations.
-Under the paper's geometric hypotheses, the walks converge to Brownian motion as the cells shrink, and the discrete Dirichlet solutions converge as well.
+The paper studies random walks on orthogonal tilings of `ℝᵈ`. Examples include Delaunay triangulations and tangency graphs of sphere packings.
+Under the paper's geometric hypotheses, as the mesh tends to zero the walk and Brownian motion are both stopped on leaving the domain, and the walk converges to Brownian motion modulo time parametrization.
+The solutions of the discrete Dirichlet problem converge uniformly.
 Lean proves every labelled result of the [corrected paper](paper/rw-spheres-corrected.tex) using only the standard axioms.
 The formalization uses [Mathlib](https://github.com/leanprover-community/mathlib4) and Leonardo Bonanno's Lean proofs of Theorem A and Theorem B(a).
 [Bonanno's formalization](https://github.com/leobon12/lean-formalizations/tree/main/results/bou-rabee-gwynne) · [Acknowledgments](#acknowledgments)
