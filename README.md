@@ -9,19 +9,11 @@ A Lean 4 formalization of the paper
 > [*Random walk on sphere packings and Delaunay triangulations in arbitrary dimension*](https://arxiv.org/abs/2405.11673),
 > arXiv:2405.11673 (version 2).
 
-The paper proves that random walk on a tiling of `ℝᵈ` by convex cells, with a natural choice of
-conductances, converges to Brownian motion as the cells shrink, under mild regularity conditions.
-Delaunay triangulations and sphere packings are examples, and the discrete Dirichlet problem
-converges as well. Every labelled theorem, lemma and proposition of the paper is proved in Lean with
-only the standard axioms, and no result from the literature is assumed. Where a printed statement is
-false or not well defined, the Lean statement follows a corrected version of the paper.
-
-The development is built on [mathlib](https://github.com/leanprover-community/mathlib4) and on
-Leonardo Bonanno's (leobon12) formalization
-[`lean-formalizations/results/bou-rabee-gwynne`](https://github.com/leobon12/lean-formalizations/tree/main/results/bou-rabee-gwynne),
-which proves Theorem A and Theorem B(a); see [Acknowledgments](#acknowledgments). This
-repository adds Theorem B(b), Proposition 1.1, Sections 5 and 6, and the statements of the results
-of Sections 2 to 4 in the form of the paper.
+The paper studies random walks on tilings of `ℝᵈ` by convex cells, including tilings from sphere packings and Delaunay triangulations.
+Under the paper's geometric hypotheses, the walks converge to Brownian motion as the cells shrink, and the discrete Dirichlet solutions converge as well.
+Lean proves every labelled result of the [corrected paper](paper/rw-spheres-corrected.tex) using only the standard axioms.
+The formalization uses [Mathlib](https://github.com/leanprover-community/mathlib4) and Leonardo Bonanno's Lean proofs of Theorem A and Theorem B(a).
+[Bonanno's formalization](https://github.com/leobon12/lean-formalizations/tree/main/results/bou-rabee-gwynne) · [Acknowledgments](#acknowledgments)
 
 ## The paper
 
@@ -191,43 +183,14 @@ Theorems A and B (`SpherePackings.exists_lattice_tilingSequence`) and of Theorem
 
 ## Corrections
 
-The Lean statements follow a corrected version of the arXiv v2 source,
-[`paper/rw-spheres-corrected.tex`](paper/rw-spheres-corrected.tex). Each change is marked in the
-source by a comment `% CORRECTION n` or `% CLOSE n`, and the section *Corrections to the
-published version* of the corrected paper summarizes them in nine items. For each changed
-statement, [`CORRESPONDENCE.md`](CORRESPONDENCE.md) says whether the published version is false, with a
-counterexample, or open. The counterexamples are informal arguments, not formalized in Lean.
-[`GAP-CHECKS.md`](GAP-CHECKS.md) records independent checks of four claims about the printed paper.
+The [corrected paper](paper/rw-spheres-corrected.tex) lists the changes to arXiv v2.
 
-- **Theorems A and B, Sections 2 to 4.** The theorems assume `closure U ⊆ interior D`, and the
-  estimates of Sections 2 and 3 assume *complete* cells: finitely many neighbours, and every
-  boundary point of the cell in the cell of a neighbour. Without these the published statements
-  are false, for example on a square grid of a rectangle.
-- **Theorem B(b).** The boundary value at a vertex is taken at a nearest point of `closure U`. The
-  published prescription, the nearest point of the cell `P_v` at which `h_C` is defined, need not
-  exist.
-- **Proposition 1.1.** The mass bounds are assumed on a neighbourhood `W` of `closure U`. With the
-  bounds on `U` only, the statement is false.
-- **Lemmas 2.1 and 2.5.** Lemma 2.1 needs finite degrees. The first inclusion of Lemma 2.5 is false
-  as printed and is replaced by a covering of the cells of `V[U]`.
-- **Propositions 2.6 and 3.2.** Their constant `M` also bounds the Taylor remainders along the
-  edges. Both published versions are false, even for complete cells.
-- **Theorem 3.3.** The displayed bound is changed, and the rate holds for `ε ≤ 1/2`. With a
-  constant uniform over all meshes the published rate is false.
-- **Theorems 3.6 and 3.7.** Their constant bounds the cell Hessian and the Taylor remainders on
-  the internal edges. The published proofs have gaps; the proofs here use Bonanno's corrected
-  iteration.
-- **Proposition 4.2.** It holds for balls whose closure lies in `B_δ(D)`, and is false otherwise.
-- **Lemma 5.1.** Part (a) tests the grid points whose cube meets `U`; as printed it is false. Part
-  (b) is stated with constants depending on `d`. The printed radius `2k` is also proved for every
-  `d ≤ 12` (`SpherePackings.Voronoi.geometric_constraint_outer_two`); it fails for every `d ≥ 13`.
-- **Theorem 6.1.** The statement is unchanged. For `d ≥ 4` some small spheres of the printed
-  packing touch no big sphere, so the small spheres are placed at even coordinates beyond the
-  third; only the proof changes.
+- Theorems A and B require the closure of the domain to lie inside the tiled region. In Theorem B(b), the boundary value is taken at a nearest point of the closure of the domain.
+- The estimates in Sections 2 and 3 require complete cells. These have finitely many neighbours, and every boundary point lies in a neighbouring cell. The estimates in Theorems 3.3, 3.6 and 3.7 account for Taylor remainders along edges.
+- The Voronoi estimate in Lemma 5.1 uses a radius constant that depends on dimension. The printed radius `2k` holds through dimension 12 and fails from dimension 13 onward.
 
-Two questions about the printed statements are open: whether Theorems 3.3, 3.6 and 3.7 hold with
-the published cell Hessian constant alone, and whether the published linear bound of Theorem 3.3
-holds. Neither is needed for the Lean statements.
+The original linear rate in Theorem 3.3 and the estimates with a cell Hessian bound alone in Theorems 3.3, 3.6 and 3.7 remain open in their published scope.
+[Statement correspondence](CORRESPONDENCE.md#corrections-and-differences-in-formulation) · [Checks on the printed claims](GAP-CHECKS.md)
 
 ## Scope
 
@@ -277,11 +240,6 @@ holds. Neither is needed for the Lean statements.
   **Comparator audit** workflow checks the six pairs, one job per pair; see
   [`CI_ARTIFACTS.md`](CI_ARTIFACTS.md).
 
-`SpherePackings/` and `SpherePackings.lean` contain 182 Lean files with 24,271 lines. Bonanno's
-`BouRabeeGwynne/` adds 319 files with 37,349 lines, including 21 files vendored from Rémy Degenne's
-Brownian-motion and Kolmogorov-extension projects. The comparator sources are 37 files with 2,642
-lines.
-
 ## Building
 
 Install [elan](https://github.com/leanprover/elan). The toolchain, Lean `v4.34.0-rc2`, is pinned in
@@ -315,7 +273,7 @@ The checkers need Python 3.10 or newer and PyYAML (`python3 -m pip install -r to
 To build the paper, run `pdflatex` twice on `rw-spheres.tex` or `rw-spheres-corrected.tex` in
 [`paper/`](paper/).
 
-## Running the comparators
+### Running the comparators
 
 Each pair has a configuration `SpherePackingsAudit/<Pair>/comparator.json`, which permits exactly
 `propext`, `Classical.choice` and `Quot.sound` and enables the nanoda kernel. The pinned toolchain
