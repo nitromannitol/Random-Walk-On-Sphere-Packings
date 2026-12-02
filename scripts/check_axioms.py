@@ -15,6 +15,7 @@ expected = {
     'SpherePackings.theorem_B_b',
     'SpherePackings.prop_1_1',
     'SpherePackings.prop_1_1_theorems_A_B',
+    'SpherePackings.voronoi_tilings_theoremAB_of_local_poisson',
     'SpherePackings.theorem_6_1',
     'SpherePackings.theorem_4_1',
     'SpherePackings.Voronoi.geometric_constraint_outer_two',

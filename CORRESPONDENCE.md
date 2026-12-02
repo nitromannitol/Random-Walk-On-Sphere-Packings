@@ -95,9 +95,11 @@ paper's `μ` is defined near `closure U` and has no atoms on `W` by (1.4), but m
 elsewhere.  So the registered statements assume only that the points of `Λ_m` in `W` form a
 Poisson point process of intensity `m μ|_W` (and, for the "in particular" clause, that `Λ_m` is
 locally finite); both follow from `Λ_m` being a Poisson point process of intensity `m μ`
-(`IsPoissonPointProcess.restrict_inter`), and the proofs use the process only in `W`.  The repository does
-not construct a Poisson point process: no Lean example exhibits one, for Lebesgue measure or any
-other intensity.
+(`IsPoissonPointProcess.restrict_inter`). The stronger `SpherePackings.voronoi_tilings_theoremAB_of_local_poisson`
+derives the finiteness needed for the tiling from the Poisson law on `W`: for all sufficiently large
+indices the collar of cells meeting the domain is a bounded subset of `W`. The registered
+statement and its comparator still take global local finiteness. The existence of the Poisson
+process is assumed.
 
 The "in particular" clause is formalized for the tilings of `D = thickening ρ U` whose vertices are
 the points of `Λ_m` with cells meeting `D` (`IsVoronoiTilingOf`); before the first index from which

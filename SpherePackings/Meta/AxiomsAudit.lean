@@ -13,6 +13,7 @@ every registered statement.
 #print axioms SpherePackings.theorem_B_b
 #print axioms SpherePackings.prop_1_1
 #print axioms SpherePackings.prop_1_1_theorems_A_B
+#print axioms SpherePackings.voronoi_tilings_theoremAB_of_local_poisson
 #print axioms SpherePackings.theorem_6_1
 #print axioms SpherePackings.theorem_4_1
 #print axioms SpherePackings.Voronoi.geometric_constraint_outer_two
