@@ -97,8 +97,10 @@ Poisson point process of intensity `m μ|_W` (and, for the "in particular" claus
 locally finite); both follow from `Λ_m` being a Poisson point process of intensity `m μ`
 (`IsPoissonPointProcess.restrict_inter`). The stronger `SpherePackings.voronoi_tilings_theoremAB_of_local_poisson`
 derives the finiteness needed for the tiling from the Poisson law on `W`: for all sufficiently large
-indices the collar of cells meeting the domain is a bounded subset of `W`. The registered
-statement and its comparator still take global local finiteness. The existence of the Poisson
+indices the enlarged collar used in the tiling construction is a bounded subset of `W`.
+The theorem chooses one bounded open domain `D` with `closure D ⊆ W` before the almost-sure
+event, and gives a nearest-vertex selection for each resulting sequence. The registered
+statement and its comparator take global local finiteness. The existence of the Poisson
 process is assumed.
 
 The "in particular" clause is formalized for the tilings of `D = thickening ρ U` whose vertices are

@@ -376,8 +376,9 @@ theorem voronoi_tilings_hypotheses_of_local_poisson (hd : 1 ≤ d) {U : Set (Euc
     (hμ : HolderMassBounds μ W βp βm)
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Λ : ℕ → Ω → Set (Euc d)) (hΛ : ∀ m : ℕ, IsPoissonPointProcess P (fun ω => Λ m ω ∩ W) ((m : ℝ≥0∞) • μ.restrict W)) :
-    ∀ᵐ ω ∂P, ∃ G : TilingSequence d, HasAmbientCollar U G.domain ∧
-      (∀ᶠ m in atTop, IsVoronoiTilingOf (G.tiling m) (Λ m ω) G.domain) ∧
+    ∃ D : Set (Euc d), IsOpen D ∧ Bornology.IsBounded D ∧ HasAmbientCollar U D ∧
+      closure D ⊆ W ∧ ∀ᵐ ω ∂P, ∃ G : TilingSequence d, G.domain = D ∧
+      (∀ᶠ m in atTop, IsVoronoiTilingOf (G.tiling m) (Λ m ω) D) ∧
       Nonempty (NearestVertexData G) ∧ (∀ N : NearestVertexData G, N.ApproximationCondition) ∧
       RegularityII G := by
   -- The neighbourhood `D` and the compact set `K` carrying everything.
@@ -399,6 +400,7 @@ theorem voronoi_tilings_hypotheses_of_local_poisson (hd : 1 ≤ d) {U : Set (Euc
     exact hDdef ▸ closure_subset_thickening hρ U
   obtain ⟨z₀, hz₀⟩ := hU.2.1
   have hz₀D : z₀ ∈ D := hDdef ▸ self_subset_thickening hρ U hz₀
+  refine ⟨D, hDopen, hDb, hUD, hDW, ?_⟩
   -- Proposition 1.1 (first part) for `D`.
   filter_upwards [voronoi_cells_between_balls_aux_local hd hDb hβp hβm hW hDW hμ P Λ hΛ]
     with ω hω
@@ -453,7 +455,7 @@ theorem voronoi_tilings_hypotheses_of_local_poisson (hd : 1 ≤ d) {U : Set (Euc
     hRR0.comp hmaxT
   have hmesh : ∀ n, (G.tiling n).mesh ≤ ENNReal.ofReal (2 * RR (max n m₀)) := fun n =>
     voronoiTiling_mesh_le (hgood (max n m₀) (le_max_right _ _))
-  refine ⟨G, hUD, ?_, ?_, ?_, ?_⟩
+  refine ⟨G, rfl, ?_, ?_, ?_, ?_⟩
   · -- Eventually the tiling is the Voronoi tiling of `Λ_m`.
     filter_upwards [eventually_ge_atTop m₀] with n hn
     have e : Λ n ω = Λ (max n m₀) ω := by rw [max_eq_left hn]
@@ -583,8 +585,10 @@ theorem voronoi_tilings_theoremAB_of_local_poisson (hd : 1 ≤ d) {U : Set (Euc 
     (hμ : HolderMassBounds μ W βp βm)
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Λ : ℕ → Ω → Set (Euc d)) (hΛ : ∀ m : ℕ, IsPoissonPointProcess P (fun ω => Λ m ω ∩ W) ((m : ℝ≥0∞) • μ.restrict W)) :
-    ∀ᵐ ω ∂P, ∃ G : TilingSequence d, HasAmbientCollar U G.domain ∧
-      (∀ᶠ m in atTop, IsVoronoiTilingOf (G.tiling m) (Λ m ω) G.domain) ∧
+    ∃ D : Set (Euc d), IsOpen D ∧ Bornology.IsBounded D ∧ HasAmbientCollar U D ∧
+      closure D ⊆ W ∧ ∀ᵐ ω ∂P, ∃ G : TilingSequence d, G.domain = D ∧
+      (∀ᶠ m in atTop, IsVoronoiTilingOf (G.tiling m) (Λ m ω) D) ∧
+      Nonempty (NearestVertexData G) ∧
       -- Theorem B(a)
       (∀ hC : Euc d → ℝ, HarmonicNearClosure hC U →
         DirichletApproximationTarget G U hC (fun n v => hC ((G.tiling n).pos v))) ∧
@@ -610,14 +614,17 @@ theorem voronoi_tilings_theoremAB_of_local_poisson (hd : 1 ≤ d) {U : Set (Euc 
             ∀ η : ℝ, 0 < η → ∀ᶠ n in atTop, ∀ z ∈ U,
               levyProkhorovEDist (walkLaw n z) (stoppedBrownianLaw U z ν) ≤
                 ENNReal.ofReal η) := by
-  filter_upwards [voronoi_tilings_hypotheses_of_local_poisson hd hU hUb hβp hβm hW hUW hμ P Λ hΛ]
-    with ω hω
-  obtain ⟨G, hcollar, hvor, ⟨N₀⟩, happrox, hII⟩ := hω
+  obtain ⟨D, hDopen, hDb, hcollar, hDW, h⟩ :=
+    voronoi_tilings_hypotheses_of_local_poisson hd hU hUb hβp hβm hW hUW hμ P Λ hΛ
+  refine ⟨D, hDopen, hDb, hcollar, hDW, ?_⟩
+  filter_upwards [h] with ω hω
+  obtain ⟨G, hG, hvor, ⟨N₀⟩, happrox, hII⟩ := hω
+  have hGcollar : HasAmbientCollar U G.domain := hG.symm ▸ hcollar
   have hreg : PaperRegularity G := Or.inr (Or.inl hII)
-  refine ⟨G, hcollar, hvor, fun hC hh => ?_, fun hL hC hh hc => ?_, fun hL N => ?_⟩
-  · exact theoremB_part_a d G N₀ U hC hd hU hUb hcollar (happrox N₀) hreg hh
-  · exact theoremB_part_b d G N₀ U hC hd hL hUb hcollar (happrox N₀) hreg hh hc
-  · exact theoremA_proved d hd G N U hL hUb hcollar (happrox N) hreg
+  refine ⟨G, hG, hvor, ⟨N₀⟩, fun hC hh => ?_, fun hL hC hh hc => ?_, fun hL N => ?_⟩
+  · exact theoremB_part_a d G N₀ U hC hd hU hUb hGcollar (happrox N₀) hreg hh
+  · exact theoremB_part_b d G N₀ U hC hd hL hUb hGcollar (happrox N₀) hreg hh hc
+  · exact theoremA_proved d hd G N U hL hUb hGcollar (happrox N) hreg
 
 /-- Voronoi tiling regularity for globally locally finite point sets. -/
 theorem voronoi_tilings_hypotheses_local (hd : 1 ≤ d) {U : Set (Euc d)} (hU : IsDomain U)
@@ -631,7 +638,11 @@ theorem voronoi_tilings_hypotheses_local (hd : 1 ≤ d) {U : Set (Euc d)} (hU : 
       (∀ᶠ m in atTop, IsVoronoiTilingOf (G.tiling m) (Λ m ω) G.domain) ∧
       Nonempty (NearestVertexData G) ∧ (∀ N : NearestVertexData G, N.ApproximationCondition) ∧
       RegularityII G := by
-  exact voronoi_tilings_hypotheses_of_local_poisson hd hU hUb hβp hβm hW hUW hμ P Λ hΛ
+  obtain ⟨D, _, _, hcollar, _, h⟩ :=
+    voronoi_tilings_hypotheses_of_local_poisson hd hU hUb hβp hβm hW hUW hμ P Λ hΛ
+  filter_upwards [h] with ω hω
+  obtain ⟨G, rfl, hvor, hN, happrox, hII⟩ := hω
+  exact ⟨G, hcollar, hvor, hN, happrox, hII⟩
 
 /-- Theorems A and B for the Voronoi tilings of globally locally finite point sets. -/
 theorem voronoi_tilings_theoremAB_local (hd : 1 ≤ d) {U : Set (Euc d)} (hU : IsDomain U)
@@ -668,6 +679,10 @@ theorem voronoi_tilings_theoremAB_local (hd : 1 ≤ d) {U : Set (Euc d)} (hU : I
             ∀ η : ℝ, 0 < η → ∀ᶠ n in atTop, ∀ z ∈ U,
               levyProkhorovEDist (walkLaw n z) (stoppedBrownianLaw U z ν) ≤
                 ENNReal.ofReal η) := by
-  exact voronoi_tilings_theoremAB_of_local_poisson hd hU hUb hβp hβm hW hUW hμ P Λ hΛ
+  obtain ⟨D, _, _, hcollar, _, h⟩ :=
+    voronoi_tilings_theoremAB_of_local_poisson hd hU hUb hβp hβm hW hUW hμ P Λ hΛ
+  filter_upwards [h] with ω hω
+  obtain ⟨G, rfl, hvor, _, hBa, hBb, hA⟩ := hω
+  exact ⟨G, hcollar, hvor, hBa, hBb, hA⟩
 
 end SpherePackings
